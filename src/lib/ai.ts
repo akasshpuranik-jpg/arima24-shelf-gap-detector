@@ -19,17 +19,17 @@ export function noKeyResponse() {
 
 export function aiErrorResponse(err: unknown) {
   const message = err instanceof Error ? err.message : String(err);
-  if (/free tier|top-up|credits/i.test(message))
-    return Response.json(
-      { error: `Your AI Gateway plan can't use ${AI_MODEL}. Add credits in Vercel → AI Gateway, or set AI_MODEL to a model your plan includes.`, code: "billing" },
-      { status: 402 },
-    );
   if (/credit card/i.test(message))
     return Response.json(
       {
         error: "AI Gateway needs a credit card on file before it serves requests. Add one in Vercel → AI Gateway to unlock the free credits.",
         code: "billing",
       },
+      { status: 402 },
+    );
+  if (/free tier|top-up/i.test(message))
+    return Response.json(
+      { error: `Your AI Gateway plan can't use ${AI_MODEL}. Add credits in Vercel → AI Gateway, or set AI_MODEL to a model your plan includes.`, code: "billing" },
       { status: 402 },
     );
   const auth = /auth|401|403|api key|unauthor/i.test(message);
