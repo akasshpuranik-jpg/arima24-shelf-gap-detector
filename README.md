@@ -22,7 +22,7 @@ echo "AI_GATEWAY_API_KEY=your_key" > .env.local   # optional — the app works w
 npm run dev
 ```
 
-Optional `AI_MODEL` overrides the default `anthropic/claude-sonnet-4.5`.
+Optional `AI_MODEL` overrides the default `google/gemini-2.5-flash` (available on the AI Gateway free tier; set `AI_MODEL=anthropic/claude-sonnet-4.5` once the account has credits).
 
 Without a key the app shows a notice, keeps detection fully working, and shows the deterministic signals instead of AI explanations.
 

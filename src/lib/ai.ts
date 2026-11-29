@@ -1,6 +1,6 @@
 import type { DetectionResult, SkuResult } from "./types";
 
-export const AI_MODEL = process.env.AI_MODEL || "anthropic/claude-sonnet-4.5";
+export const AI_MODEL = process.env.AI_MODEL || "google/gemini-2.5-flash";
 
 /** AI Gateway auth: an API key, or the OIDC token Vercel injects on deployments. */
 export function aiConfigured(): boolean {
