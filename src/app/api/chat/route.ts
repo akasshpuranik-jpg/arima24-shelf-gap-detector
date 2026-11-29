@@ -39,6 +39,8 @@ ${JSON.stringify(chatContext(context)).slice(0, 60_000)}`;
         onError: (err) => {
           console.error("chat stream failed", err);
           const msg = err instanceof Error ? err.message : String(err);
+          if (/credit card/i.test(msg))
+            return "AI Gateway needs a credit card on file before it serves requests. Add one in Vercel → AI Gateway to unlock the free credits.";
           return /auth|401|403|api key|unauthor/i.test(msg)
             ? "The AI Gateway rejected the API key. Check AI_GATEWAY_API_KEY."
             : "The AI service failed to answer. Please try again.";
