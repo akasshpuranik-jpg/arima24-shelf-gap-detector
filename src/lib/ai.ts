@@ -1,6 +1,6 @@
 import type { DetectionResult, SkuResult } from "./types";
 
-export const AI_MODEL = process.env.AI_MODEL || "anthropic/claude-sonnet-5.5";
+export const AI_MODEL = process.env.AI_MODEL || "anthropic/claude-sonnet-4.5";
 
 /** AI Gateway auth: an API key, or the OIDC token Vercel injects on deployments. */
 export function aiConfigured(): boolean {
@@ -19,6 +19,11 @@ export function noKeyResponse() {
 
 export function aiErrorResponse(err: unknown) {
   const message = err instanceof Error ? err.message : String(err);
+  if (/free tier|top-up|credits/i.test(message))
+    return Response.json(
+      { error: `Your AI Gateway plan can't use ${AI_MODEL}. Add credits in Vercel → AI Gateway, or set AI_MODEL to a model your plan includes.`, code: "billing" },
+      { status: 402 },
+    );
   if (/credit card/i.test(message))
     return Response.json(
       {
